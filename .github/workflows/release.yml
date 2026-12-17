@@ -1,0 +1,23 @@
+name: release
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pre-release with the paper and promo PDFs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VER=$(grep -m1 '^## ' CHANGELOG.md | awk '{print $2}')
+          mkdir dist
+          cp paper.pdf "dist/atlas-burden-v${VER}-paper.pdf"
+          cp docs/Atlas-promo-screen.pdf docs/Atlas-promo-shorts.pdf dist/
+          (cd dist && sha256sum * > SHA256SUMS.txt)
+          gh release view "v${VER}" >/dev/null 2>&1 || gh release create "v${VER}" --prerelease \
+            --title "Atlas's Burden ${VER}" --notes "Research paper (work in progress). Nothing in it has been printed yet. The PDF carries the whole repo inside it." dist/*

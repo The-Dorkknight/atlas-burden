@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!-- Atlas's Burden: picture page for the paper. Copyright Matthew Armstrong. PolyForm Noncommercial 1.0.0. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atlas's Burden: experimental infill geometries</title>
+<meta name="description" content="Twelve ideas for stronger, faster 3D-print insides, benched in the real CuraEngine. Source-available · Non-commercial.">
+<style>
+:root{--bg:#fff;--ink:#191919;--ink2:#555;--card:#f4f8f2;--acc:#2e8b3a;--line:#dfe7dc}
+@media (prefers-color-scheme:dark){:root{--bg:#141714;--ink:#eee;--ink2:#aaa;--card:#1e251e;--acc:#6cd17a;--line:#2c352c}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+main{max-width:980px;margin:auto;padding:16px}
+.wip{background:#fbb315;color:#191919;font-weight:700;text-align:center;padding:8px;border-radius:10px}
+h1{font-size:2rem;margin:.6em 0 .1em}p.lead{color:var(--ink2);margin-top:0}
+img{max-width:100%;height:auto;border-radius:14px;display:block;background:#fff}
+.btns a{display:inline-block;margin:6px 8px 6px 0;padding:10px 16px;border-radius:999px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600}
+.btns a.ghost{background:transparent;color:var(--acc);border:2px solid var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:16px 0}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px}
+figcaption{font-size:.9rem;color:var(--ink2);padding:6px 4px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}.card b{color:var(--acc);font-size:1.4rem;display:block}
+footer{color:var(--ink2);font-size:.85rem;margin:30px 0 10px}
+</style></head><body><main>
+<div class="wip">WORK IN PROGRESS: nothing here has been printed or broken yet</div>
+<h1>Atlas's Burden</h1>
+<p class="lead">Who holds up the world inside your 3D print? Twelve ideas for stronger, faster insides, sliced in the real CuraEngine.</p>
+<p class="btns"><a id="pdf" href="https://github.com/The-Dorkknight/atlas-burden/raw/main/paper.pdf">Read the paper (PDF)</a><a class="ghost" id="src" href="https://github.com/The-Dorkknight/atlas-burden">Repo</a></p>
+<img src="images/atlas-cover.jpg" alt="Cut-away cube with experimental infill around a figure of Atlas holding a globe">
+<h2>Three findings</h2>
+<div class="cards">
+<div class="card"><b>+60 %</b>Weakest layer plane with staggered wide infill, same weight (proxy).</div>
+<div class="card"><b>+13 to 29 %</b>Layer contact per gram from thicker infill strands (doubled lines, thick gyroid).</div>
+<div class="card"><b>~70 %</b>Stiffness of skeleton triangles at equal weight, unless the load direction is known.</div>
+</div>
+<h2>Key figures</h2>
+<div class="grid">
+<figure><img src="images/fig-map.svg" alt="Map of time against stiffness per gram"><figcaption>Every idea: time against stiffness per gram.</figcaption></figure>
+<figure><img src="images/fig-bond.svg" alt="Layer contact per gram"><figcaption>Thick strands sit better on the layer below.</figcaption></figure>
+<figure><img src="images/fig-infills.svg" alt="Infill patterns and settings"><figcaption>Cura's patterns, two setting tricks, a hollow sphere.</figcaption></figure>
+<figure><img src="images/fig-plate.svg" alt="Skeleton plates"><figcaption>Skeleton triangles on a plate.</figcaption></figure>
+<figure><img src="images/fig-cubes.svg" alt="Shells, columns and tiers"><figcaption>Shells, columns and tiers.</figcaption></figure>
+<figure><img src="images/fig-rebar.svg" alt="Rebar"><figcaption>Rebar bars every 20 mm.</figcaption></figure>
+<figure><img src="images/fig-stagger.svg" alt="Staggered thick infill"><figcaption>Staggered thick infill: the best layer-splitting score.</figcaption></figure>
+</div>
+<footer>Copyright Matthew Armstrong · Source-available · Non-commercial (PolyForm Noncommercial 1.0.0) · No warranty. Strength figures are slicer-output proxies, not measurements. Not affiliated with UltiMaker.</footer>
+</main>
+<script>
+try{var h=location.hostname,o=h.endsWith('.github.io')?h.split('.')[0]:'The-Dorkknight',r=location.pathname.split('/').filter(Boolean)[0]||'atlas-burden';
+if(h.endsWith('.github.io')){document.getElementById('pdf').href='https://github.com/'+o+'/'+r+'/raw/main/paper.pdf';document.getElementById('src').href='https://github.com/'+o+'/'+r;}}catch(e){}
+</script></body></html>

@@ -1,0 +1,31 @@
+1
+00:00:00,000 --> 00:00:06,000
+What holds your print up? I benched twelve ideas.
+
+2
+00:00:06,000 --> 00:00:12,000
+Hidden tubes add walls inside the infill.
+
+3
+00:00:12,000 --> 00:00:18,000
+Same settings, only the idea changes.
+
+4
+00:00:18,000 --> 00:00:24,000
+Clever shapes cost time for little gain.
+
+5
+00:00:24,000 --> 00:00:30,000
+Thicker strands bond better, per gram.
+
+6
+00:00:30,000 --> 00:00:36,000
+The best win is a free setting.
+
+7
+00:00:36,000 --> 00:00:42,000
+Triangles need a direction.
+
+8
+00:00:42,000 --> 00:00:48,000
+Nothing printed yet. Help test it.

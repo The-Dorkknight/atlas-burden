@@ -1,0 +1,245 @@
+{
+ "h20_control_15pc": {
+  "height": 20.0,
+  "name": "control_15pc",
+  "layers": 100,
+  "total_E_mm": 4574.7,
+  "by_type_E_mm": {
+   "FILL": 1626.5,
+   "SKIN": 904.8,
+   "WALL-INNER": 1516.7,
+   "WALL-OUTER": 526.8
+  },
+  "support_layers": 0,
+  "time_min": 91.5,
+  "weight_g": 13.64,
+  "squash": 24.11645451212361,
+  "side": 81.86683065112003,
+  "rel_weight_g": 1.0,
+  "rel_time_min": 1.0,
+  "rel_squash": 1.0,
+  "rel_side": 1.0
+ },
+ "h20_shell_0pc": {
+  "height": 20.0,
+  "name": "shell_0pc",
+  "layers": 100,
+  "total_E_mm": 2948.3,
+  "by_type_E_mm": {
+   "SKIN": 904.8,
+   "WALL-INNER": 1516.7,
+   "WALL-OUTER": 526.8
+  },
+  "support_layers": 0,
+  "time_min": 63.1,
+  "weight_g": 8.79,
+  "squash": 13.181207848048407,
+  "side": 61.649595894617896,
+  "rel_weight_g": 0.644,
+  "rel_time_min": 0.69,
+  "rel_squash": 0.547,
+  "rel_side": 0.753
+ },
+ "h20_pillar8_0pc": {
+  "height": 20.0,
+  "name": "pillar8_0pc",
+  "layers": 100,
+  "total_E_mm": 3331.4,
+  "by_type_E_mm": {
+   "SKIN": 904.8,
+   "WALL-INNER": 1826.8,
+   "WALL-OUTER": 599.8
+  },
+  "support_layers": 0,
+  "time_min": 72.7,
+  "weight_g": 9.94,
+  "squash": 15.824983239759746,
+  "side": 61.83193051167405,
+  "rel_weight_g": 0.729,
+  "rel_time_min": 0.795,
+  "rel_squash": 0.656,
+  "rel_side": 0.755
+ },
+ "h20_pillar14_0pc": {
+  "height": 20.0,
+  "name": "pillar14_0pc",
+  "layers": 100,
+  "total_E_mm": 4121.9,
+  "by_type_E_mm": {
+   "SKIN": 904.8,
+   "WALL-INNER": 2559.7,
+   "WALL-OUTER": 657.5
+  },
+  "support_layers": 0,
+  "time_min": 89.4,
+  "weight_g": 12.29,
+  "squash": 21.235670169430197,
+  "side": 63.33250169145875,
+  "rel_weight_g": 0.901,
+  "rel_time_min": 0.977,
+  "rel_squash": 0.881,
+  "rel_side": 0.774
+ },
+ "h40_control_15pc": {
+  "height": 40.0,
+  "name": "control_15pc",
+  "layers": 200,
+  "total_E_mm": 8327.2,
+  "by_type_E_mm": {
+   "FILL": 3335.4,
+   "SKIN": 904.8,
+   "WALL-INNER": 3033.3,
+   "WALL-OUTER": 1053.7
+  },
+  "support_layers": 0,
+  "time_min": 159.9,
+  "weight_g": 24.84,
+  "squash": 11.657150639130474,
+  "side": 9.877456789391736,
+  "rel_weight_g": 1.0,
+  "rel_time_min": 1.0,
+  "rel_squash": 1.0,
+  "rel_side": 1.0
+ },
+ "h40_shell_0pc": {
+  "height": 40.0,
+  "name": "shell_0pc",
+  "layers": 200,
+  "total_E_mm": 4991.8,
+  "by_type_E_mm": {
+   "SKIN": 904.8,
+   "WALL-INNER": 3033.3,
+   "WALL-OUTER": 1053.7
+  },
+  "support_layers": 0,
+  "time_min": 106.7,
+  "weight_g": 14.89,
+  "squash": 6.359493839781634,
+  "side": 7.388872704687649,
+  "rel_weight_g": 0.599,
+  "rel_time_min": 0.667,
+  "rel_squash": 0.546,
+  "rel_side": 0.748
+ },
+ "h40_pillar8_0pc": {
+  "height": 40.0,
+  "name": "pillar8_0pc",
+  "layers": 200,
+  "total_E_mm": 5791.3,
+  "by_type_E_mm": {
+   "SKIN": 904.8,
+   "WALL-INNER": 3680.5,
+   "WALL-OUTER": 1206.0
+  },
+  "support_layers": 0,
+  "time_min": 127.0,
+  "weight_g": 17.27,
+  "squash": 7.645590409981931,
+  "side": 7.411167679811508,
+  "rel_weight_g": 0.695,
+  "rel_time_min": 0.794,
+  "rel_squash": 0.656,
+  "rel_side": 0.75
+ },
+ "h40_pillar14_0pc": {
+  "height": 40.0,
+  "name": "pillar14_0pc",
+  "layers": 200,
+  "total_E_mm": 7441.2,
+  "by_type_E_mm": {
+   "SKIN": 904.8,
+   "WALL-INNER": 5210.1,
+   "WALL-OUTER": 1326.3
+  },
+  "support_layers": 0,
+  "time_min": 161.7,
+  "weight_g": 22.19,
+  "squash": 10.28880336630937,
+  "side": 7.594738888288884,
+  "rel_weight_g": 0.893,
+  "rel_time_min": 1.011,
+  "rel_squash": 0.883,
+  "rel_side": 0.769
+ },
+ "h60_control_15pc": {
+  "height": 60.0,
+  "name": "control_15pc",
+  "layers": 300,
+  "total_E_mm": 12080.6,
+  "by_type_E_mm": {
+   "FILL": 5045.3,
+   "SKIN": 904.8,
+   "WALL-INNER": 4550.0,
+   "WALL-OUTER": 1580.5
+  },
+  "support_layers": 0,
+  "time_min": 227.0,
+  "weight_g": 36.03,
+  "squash": 7.686889182069532,
+  "side": 2.892027936641841,
+  "rel_weight_g": 1.0,
+  "rel_time_min": 1.0,
+  "rel_squash": 1.0,
+  "rel_side": 1.0
+ },
+ "h60_shell_0pc": {
+  "height": 60.0,
+  "name": "shell_0pc",
+  "layers": 300,
+  "total_E_mm": 7035.3,
+  "by_type_E_mm": {
+   "SKIN": 904.8,
+   "WALL-INNER": 4550.0,
+   "WALL-OUTER": 1580.5
+  },
+  "support_layers": 0,
+  "time_min": 149.1,
+  "weight_g": 20.98,
+  "squash": 4.190678277537753,
+  "side": 2.158870895208337,
+  "rel_weight_g": 0.582,
+  "rel_time_min": 0.657,
+  "rel_squash": 0.545,
+  "rel_side": 0.746
+ },
+ "h60_pillar8_0pc": {
+  "height": 60.0,
+  "name": "pillar8_0pc",
+  "layers": 300,
+  "total_E_mm": 8251.2,
+  "by_type_E_mm": {
+   "SKIN": 904.8,
+   "WALL-INNER": 5534.3,
+   "WALL-OUTER": 1812.2
+  },
+  "support_layers": 0,
+  "time_min": 179.8,
+  "weight_g": 24.61,
+  "squash": 5.040386035062784,
+  "side": 2.1654269410250535,
+  "rel_weight_g": 0.683,
+  "rel_time_min": 0.792,
+  "rel_squash": 0.656,
+  "rel_side": 0.749
+ },
+ "h60_pillar14_0pc": {
+  "height": 60.0,
+  "name": "pillar14_0pc",
+  "layers": 300,
+  "total_E_mm": 10760.4,
+  "by_type_E_mm": {
+   "SKIN": 904.8,
+   "WALL-INNER": 7860.5,
+   "WALL-OUTER": 1995.1
+  },
+  "support_layers": 0,
+  "time_min": 234.0,
+  "weight_g": 32.09,
+  "squash": 6.789074130033355,
+  "side": 2.2194147877363903,
+  "rel_weight_g": 0.891,
+  "rel_time_min": 1.031,
+  "rel_squash": 0.883,
+  "rel_side": 0.767
+ }
+}

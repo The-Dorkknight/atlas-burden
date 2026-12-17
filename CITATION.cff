@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this paper, please cite it as below."
+title: "Atlas's Burden: experimental infill geometries"
+type: report
+version: 0.1.2-wip
+date-released: 2026-12-17
+authors:
+  - family-names: Armstrong
+    given-names: Matthew
+    alias: The-Dorkknight
+repository-code: "https://github.com/The-Dorkknight/atlas-burden"
+url: "https://the-dorkknight.github.io/atlas-burden/"
+license-url: "https://polyformproject.org/licenses/noncommercial/1.0.0/"
+keywords: [cura, infill, fdm-strength, defensive-publication]
+abstract: "Twelve ideas for stronger, faster 3D-print insides (hidden tubes, skeleton triangles, pillars, tiers, thick gyroid, doubled infill lines, thicker infill layers, hollow spheres and rebar), sliced in the real CuraEngine and scored from the G-code. Untested in print."
