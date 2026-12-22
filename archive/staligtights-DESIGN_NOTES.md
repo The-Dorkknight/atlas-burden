@@ -400,6 +400,266 @@ might help - holding sparse infill together across a crack, or a weak infill joi
 these proxies cannot see. Not built into the plug-in; the bench stays in `tests/bench_rebar.py` for
 a print test.
 
+### Anchored tubes: from skin to skin, with flared feet (0.5.0)
+
+> **Corrected in 0.5.2:** the "per gram" and "weakest layer" verdicts here only count plastic per
+> layer and favour infill. See *The league table* below.
+
+Matthew's correction (2026-12-22, from his own Cura screenshots): the 0.4.0 planner kept every tube
+2.5 mm from *every* surface, so each tube started and ended in the sparse infill. Thin infill joins
+carry almost nothing, so a tube that touches only infill adds no load path. A tube has to land on
+the top and bottom skins, and its ends should flare like a stalagmite (wide at the base, tapering
+into the shaft) and a stalactite at the top.
+
+What 0.5.0 does: keep-out is measured sideways only (2-D distance in each layer). The void runs from
+one skin thickness above the bottom surface to one skin thickness below the top surface, checked
+under 9 points of the tube's footprint, so curved and sloped skins are not cut. A solid ring (an
+infill mesh at 100 %) round each end spreads 2 mm beyond the tube wall at the skin and tapers at 45
+degrees into it, so it prints without support.
+
+Bench (`tests/bench_anchor.py`, real CuraEngine, 2 walls, 4 top/bottom layers, 10 % cubic; proxies
+from the G-code, not prints). *Weakest core layer* = the smallest plastic area of any layer inside
+the walls, between the skins: under compression the part fails at its weakest layer. *Columns* =
+plan area (0.8 mm cells) with plastic in every layer from skin to skin.
+
+| 40 x 40 x 30 box | Tubes | Weight g | Time min | Squash per g | Weakest core layer | Weakest per g | Columns mm2 |
+|---|---|---|---|---|---|---|---|
+| Plain 10 % | 0 | 13.0 | 88 | 100 | 146 mm2 (100) | 100 | 0 |
+| Floating (0.4.0) | 16 | 16.8 | 152 | 106 | 100 | **78** | 0 |
+| Anchored | 16 | 17.4 | 160 | 108 | 161 | 121 | 10 |
+| Anchored + 2 mm feet | 16 | 19.2 | 172 | 104 | 184 | 125 | 150 |
+| Anchored + 1 mm feet | 16 | 18.0 | 165 | 107 | 161 | 117 | 39 |
+| Plain 20 % (weight-matched) | 0 | 18.3 | 112 | 110 | 201 | **143** | 0 |
+| Plain 30 % | 0 | 23.5 | 133 | 114 | 302 | 168 | 0 |
+
+| 60 x 60 x 12 plate | Tubes | Weight g | Time min | Squash per g | Weakest core layer | Weakest per g |
+|---|---|---|---|---|---|---|
+| Plain 10 % | 0 | 14.5 | 102 | 100 | 337 mm2 (100) | 100 |
+| Floating (0.4.0) | none fit | | | | | |
+| Anchored | 36 | 17.9 | 162 | 120 | 159 | 128 |
+| Anchored + 2 mm feet | 36 | 22.0 | 188 | 118 | 184 | 121 |
+| Plain 20 % (weight-matched) | 0 | 18.8 | 120 | 124 | 201 | **155** |
+
+**Reading of it:** anchoring fixes the fault Matthew saw. Floating tubes leave the weakest layer
+exactly where it was (the layers between the cone tips and the skins hold only infill), so per gram
+they are 22 % worse than doing nothing. Anchored tubes lift the weakest layer by 61 %, and the feet
+take it to 84 % and make the tubes the only variant with real skin-to-skin columns. **But more
+infill is still the better buy:** at about the same weight, 20 % infill beats anchored tubes with
+feet on every proxy here and saves 35 % of the time, because the tube walls print at wall speed.
+Where tubes may still earn their place, the proxies cannot see it: a continuous wall shell resists
+buckling and crack growth better than infill joints, and the feet stiffen the skin locally. A print
+test is needed. The plug-in keeps anchoring as the default, because floating tubes are never worth
+having.
+
+The same fault was in the hollow sphere bench (0.3.6): its 6 mm tower stopped at the sphere's wall,
+which itself sits in the infill. Re-run with the tower carried on to both skins with 45 degree feet
+(`sphere_void_tower_anchored`): +2.7 % weight, +3 % time against the old tower; the weakest core
+layer goes from 100 % to 113 % of the control, and per gram from 92 % to 100 % (break-even). Squash
+per gram 101 %. Still not worth building. The other benches were checked for the same problem and
+were not affected: the skeleton ribs and pocket floors, the cube pillar and the tier column all run
+full height into the skins, the thick gyroid sheet runs through the whole cube, and the rebar bars
+were meant to lie on the infill and be held by the walls (recessed variant).
+
+### Re-run of everything that dangled in the infill (0.5.1)
+
+> **Corrected in 0.5.2:** the "per gram" and "weakest layer" verdicts here only count plastic per
+> layer and favour infill. See *The league table* below.
+
+Matthew asked for every sim with untethered geometry to be re-run. Checked bench by bench: only the
+first tube engine run (cones at 45° and 60°, support at 30°, infill-mesh tubes) and the hollow
+sphere / teardrop shells were left touching only infill. Rebar runs wall to wall; pillar, tiers and
+thick gyroid reach the skins; skeleton ribs belong to the plate.
+
+- Tubes, re-run anchored with feet: voids +84 % weakest core layer (+25 % per gram) whatever the
+  cone angle; as an infill mesh +66 % (+19 % per gram); floating they were +0 % (78 and 83 % per
+  gram). Nothing printed inside the tubes at mid-height or inside the feet; no support inside them
+  even at 30°.
+- Sphere with its tower to both skins and four 4 x 3 mm arms from the equator to the walls: 113 %
+  weight, 126 % time, weakest core layer 113 %, per gram 100 %; the arms change no proxy. Teardrop
+  with a tower to both skins: the same, break-even. Data in `docs/bench/bench_tubes_rerun.json` and
+  `docs/bench/bench_infills.json`.
+
+So tethering removes the per-gram loss in every case, but nothing here beats simply adding infill.
+The proxies cannot see buckling, cracking or a sideways shove on a shell, which is where tethers
+matter, so those stay open for a print test.
+
+### The league table: one box, one control, a real stress solve (0.5.2)
+
+Matthew (2026-12-22): "These numbers are not what I would expect", and the comparisons had no clear
+control. Both points were right.
+
+**What was wrong.** `squash` and `weakest core layer` add up the plastic in each layer. For a
+straight part that is just the weight again, and a cubic infill line, which leans and only half
+overlaps the line below, scored the same as an upright wall. Dividing by the *whole* part's weight
+also rewarded anything that put plastic inside. So "more infill wins" was built into the score.
+
+**What replaces it.** `tests/fea/voxfe.c` (C, about 300 lines) turns every bead of the real
+CuraEngine G-code into blocks and solves the stresses. Four loads: squashed from the top, squashed
+from the side, racked (top pushed sideways, held level), and a 12 mm square pressed into the middle
+of the top skin with the bottom held. "Strength" is the load when the most stressed 2 % of the
+plastic reaches yield. PLA figures are assumed (3000 MPa, 50 MPa yield), so only ratios are quoted.
+
+**Checks.** A solid block matches the hand calculation to 0.1 %. A clamped strip's buckling load is
+9 % above Euler at two beads thick, 24 % above at one bead. Seven key rows were solved again with
+0.2 mm blocks: no ratio moved by more than 5 points. Buckling of the control box comes at roughly 3
+to 4 times its yield load (the solve was still settling; other rows were not run), so buckling does
+not decide this squat box; it could in tall or very sparse parts.
+
+![Eight of the insides as sliced: one layer from above, and a cut through the
+middle](../docs/images/league-slices.jpg)
+
+**Control:** 40 x 40 x 30 mm, 2 walls, 4 top/bottom layers, 0.2 mm layers, 15 % cubic = 100. 20 %
+cubic is always listed. "Same weight" compares with plain cubic infill of that weight (straight line
+between real 10, 15, 20, 25, 30 and 40 % slices); 100 = no better than turning the infill up.
+All-round = geometric mean of top, side and rack. Sorted by that.
+
+| Inside | Weight | Time | Top | Side | Rack | Spot | Top, same weight | Side, same weight | Rack, same weight | All-round, same weight |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **CONTROL: cubic 15 %** | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 |
+| **Cubic 20 %** | 117 | 112 | 117 | 112 | 122 | 131 | 100 | 100 | 100 | 100 |
+| Triangles 10 % + 4 outer walls | 108 | 116 | 182 | 113 | 98 | 94 | 168 | 107 | 89 | 117 |
+| Triangles 15 % + 4 outer walls | 123 | 126 | 212 | 122 | 116 | - | 170 | 104 | 89 | 117 |
+| Triangles 15 % + 3 outer walls | 111 | 113 | 188 | 109 | 103 | 138 | 168 | 101 | 90 | 115 |
+| Triangles 10 % + 3 outer walls | 96 | 102 | 157 | 100 | 82 | - | 164 | 104 | 87 | 114 |
+| Triangles 10 % + 4 walls + 1 slab | 116 | 121 | 185 | 129 | 98 | 97 | 159 | 116 | 81 | 114 |
+| Triangles 20 % | 116 | 113 | 196 | 109 | 104 | - | 168 | 98 | 86 | 112 |
+| Triangles (upright walls) | 99 | 102 | 161 | 96 | 86 | 132 | 162 | 96 | 87 | 111 |
+| 4 outer walls, 10 % infill | 108 | 114 | 138 | 112 | 109 | - | 128 | 106 | 99 | 110 |
+| Tri-hexagon (upright walls) | 100 | 97 | 164 | 96 | 86 | - | 164 | 96 | 86 | 110 |
+| 4 outer walls | 123 | 125 | 152 | 122 | 131 | 111 | 122 | 105 | 100 | 109 |
+| Triangles, doubled lines | 100 | 102 | 168 | 86 | 88 | - | 168 | 86 | 88 | 108 |
+| Upright ribs 3 x 3, 10 % infill | 133 | 157 | 177 | 138 | 125 | 166 | 130 | 112 | 87 | 108 |
+| 3 outer walls, 10 % infill | 96 | 101 | 112 | 100 | 94 | - | 117 | 103 | 99 | 106 |
+| Upright ribs 2 x 2, 10 % infill | 116 | 132 | 145 | 121 | 108 | - | 125 | 108 | 89 | 106 |
+| 3 outer walls | 112 | 112 | 127 | 111 | 115 | - | 113 | 102 | 100 | 105 |
+| Quarter cubic | 100 | 102 | 101 | 99 | 108 | - | 101 | 99 | 108 | 103 |
+| Grid (upright walls) | 100 | 100 | 163 | 71 | 92 | 133 | 163 | 71 | 92 | 102 |
+| 20 mm ring column, 4 walls | 118 | 128 | 138 | 100 | 121 | 190 | 116 | 89 | 97 | 100 |
+| Cubic 10 % | 83 | 88 | 83 | 88 | 78 | 76 | 100 | 100 | 100 | 100 |
+| Cubic 25 % | 133 | 122 | 136 | 124 | 144 | 161 | 100 | 100 | 100 | 100 |
+| Cubic 30 % | 150 | 133 | 155 | 137 | 166 | 193 | 100 | 100 | 100 | 100 |
+| Cubic 40 % | 183 | 156 | 197 | 166 | 211 | 255 | 100 | 100 | 100 | 100 |
+| Octet | 100 | 101 | 99 | 95 | 106 | - | 98 | 95 | 106 | 100 |
+| 3 tiers (two 0.8 mm slabs) | 116 | 110 | 108 | 136 | 105 | 118 | 92 | 121 | 87 | 99 |
+| Honeycomb 6 mm side, 5 % infill | 119 | 146 | 173 | 89 | 107 | - | 144 | 78 | 86 | 99 |
+| Cubic, doubled lines | 97 | 107 | 92 | 99 | 94 | - | 95 | 102 | 98 | 98 |
+| Honeycomb 8 mm side, 10 % infill | 125 | 149 | 168 | 98 | 116 | 189 | 132 | 83 | 87 | 98 |
+| Gyroid | 101 | 110 | 108 | 98 | 84 | 108 | 107 | 98 | 83 | 95 |
+| Rebar bars, wall to wall | 116 | 125 | 104 | 123 | 105 | - | 90 | 110 | 87 | 95 |
+| Hollow sphere, tethered | 114 | 131 | 119 | 103 | 104 | - | 104 | 93 | 88 | 95 |
+| 0.2 mm void, 2 walls, feet | 113 | 134 | 113 | 101 | 104 | - | 100 | 93 | 89 | 94 |
+| 0.2 mm void, 4 walls, no feet | 128 | 159 | 159 | 104 | 108 | 175 | 122 | 86 | 79 | 94 |
+| Triangles 10 % + 0.2 void rods, 4 walls | 112 | 148 | 190 | 86 | 70 | - | 168 | 79 | 60 | 93 |
+| 3 mm tubes, floating (0.4.0) | 122 | 165 | 127 | 105 | 108 | 160 | 103 | 90 | 84 | 92 |
+| 0.2 mm void, 3 walls, feet | 122 | 150 | 132 | 102 | 107 | - | 107 | 87 | 82 | 92 |
+| 3 mm tubes, 2 walls, feet (0.5.1) | 136 | 186 | 153 | 109 | 113 | 192 | 110 | 86 | 76 | 90 |
+| 0.2 mm void, 4 walls, feet | 135 | 170 | 157 | 103 | 109 | 188 | 114 | 82 | 75 | 89 |
+| Thick gyroid, 20 mm cells | 94 | 120 | 90 | 86 | 70 | - | 96 | 90 | 76 | 87 |
+| 0.2 mm void, 4 walls, feet, 10 % infill | 120 | 156 | 144 | 91 | 86 | - | 119 | 79 | 68 | 86 |
+| 0.2 mm void, 6 walls, feet | 169 | 220 | 229 | 113 | 116 | 282 | 128 | 74 | 60 | 83 |
+| 0.2 mm void, 4 walls, long 8 mm taper | 156 | 202 | 150 | 107 | 113 | 240 | 93 | 76 | 65 | 77 |
+
+**Reading of it**
+
+- **Direction decides.** Anything upright (tubes, rods, ribs, honeycomb, triangles, grid) is strong
+  from the top and pays for it from the side or in racking. No inside wins everywhere.
+- **Triangles instead of cubic** is the cheapest gain: +61 % from the top at the same weight and
+  time, -4 % from the side, -14 % in racking. With 3 or 4 outer walls it is the best all-rounder
+  here.
+- **Tubes and rods:** 3 mm anchored tubes hold 10 % more than same-weight infill from the top. A 0.2
+  mm void with more walls goes from level (2 walls) to +28 % (6 walls), so wall count did matter.
+  All of them lose from the side and in racking, and cost 35 to 120 % more time.
+- **Stalactite / stalagmite feet:** on rods that already reach the skins, the 2 mm feet add 5 %
+  weight and no strength per gram, even under a spot load. An 8 mm long taper is worse: +21 %
+  weight, and the shaft yields sooner because the stiff ends push more of the load into it. What
+  matters is reaching the skins.
+- **Floating tubes** are not worthless as claimed before, only poor: level with same-weight infill
+  from the top, worse everywhere else.
+- **Horizontal slabs and bars** do for side loads what tubes do for top loads: slabs +21 %, rebar
+  +10 % at the same weight.
+
+**A literal 0.2 mm hole does nothing in Cura 5.13.** With default settings a cutting mesh of 0.2 or
+0.3 mm tubes vanishes (Cura drops outlines shorter than its *Minimum Polygon Circumference*, 1 mm).
+From 0.34 to 0.5 mm it adds skin but no walls. Walls appear at 0.6 mm (next size tried). The rods
+here are made the other way round, as an infill mesh with 2 to 6 walls round a 0.2 mm core.
+
+**Against published tests.** Bowyer's [0.5 mm "phantom fibres"](https://reprapltd.com/?p=2481) made
+a beam 54 % stiffer for 0.46 g on 6.06 g, but they ran *along* the beam near its most stressed
+faces, not upright. That fits "direction decides" and is the strongest argument for stress-aimed
+fibres. Plate lattices reach the theoretical stiffness limit and beam lattices do not ([Nature
+Communications 2020](https://www.nature.com/articles/s41467-020-15434-2)), which favours walls over
+strands. Honeycomb had the best strength per mass of 12 patterns at 50 % infill in [one PLA
+study](https://ir.uitm.edu.my/89516/1/89516.pdf). **One study disagrees:**
+[Kamer](https://www.degruyterbrill.com/document/doi/10.1515/mt-2024-0037/pdf?lang=de) found octet
+best on all three axes against grid, cubic, quarter cubic and gyroid; here octet is level with cubic
+and grid is far better from the top. The solver assumes perfectly fused beads and stops at first
+yield, so weak line crossings and crushing after yield are not in it. That is the first thing to
+print.
+
+**Not covered:** no prints, layer-splitting, creep or impact. The big-triangle skeleton is not in
+the table because it needs a plate.
+
+### Filleted inside corners (0.5.3)
+
+**Idea (Matthew's).** Fillet the inside corners of boxy shapes, with extra material where three
+square corners meet.
+
+**In an open box, fillet the upright corners.** A 40 x 40 x 30 mm open-topped box, solid 1.6 mm
+walls and floor, sharp inside corners = 100. "Same weight" compares with simply making the walls and
+floor thicker.
+
+| Open box | Weight | Filled: strength | Filled: same weight | One wall pushed: strength | One wall pushed: same weight |
+|---|---|---|---|---|---|
+| **CONTROL: 1.6 mm, sharp corners** | 100 | 100 | 100 | 100 | 100 |
+| 2.0 mm walls and floor | 123 | 159 | 100 | 154 | 100 |
+| Upright corners, 3 mm fillet | 102 | 123 | **116** | 112 | 106 |
+| Upright corners, 5 mm fillet | 106 | **148** | **127** | 128 | **111** |
+| Every inside edge, 5 mm fillet | 114 | 156 | 115 | 132 | 100 |
+| Wall-to-floor edges, 5 mm fillet | 108 | 111 | 92 | 103 | 87 |
+| 3-way corner gussets, 14 mm legs | 119 | 118 | 78 | 108 | 74 |
+
+The 5 mm upright fillets also make the filled box twice as stiff for 6 % more plastic. They shorten
+the span each wall has to bridge and stiffen its ends. Extra material at the 3-way corners does
+little, because the floor already holds the walls there.
+
+**In a closed, infilled box they hardly pay.** Same control as the league table, fillets added solid
+behind the walls. "Twist" turns the top; "corner" presses an 8 mm square down on one top corner.
+
+| Filled box, 15 % cubic, compared with cubic infill of the same weight | Weight | Time | Top | Side | Rack | Twist | Corner |
+|---|---|---|---|---|---|---|---|
+| Upright fillets, 5 mm | 109 | 137 | 107 | 98 | 95 | 103 | 112 |
+| Every edge, 5 mm | 120 | 152 | 96 | 101 | 83 | 96 | 112 |
+| Corner gussets, 8 mm legs | 105 | 112 | 95 | 96 | 94 | 97 | 99 |
+| Corner blobs, 10 mm | 128 | 140 | 74 | 81 | 75 | 86 | **123** |
+| **3 outer walls instead** | 112 | 112 | **113** | 102 | 100 | **119** | 111 |
+
+A third outer wall does the same job better and prints much faster. Big corner blobs only pay if the
+part gets knocked on its corners.
+
+**Limits.** The open box is solid geometry, not a slice. The calculation assumes perfectly fused
+layers, but a real wall meets its floor at a layer join, often the first place to crack. A
+wall-to-floor fillet widens that join, so it may well be worth more in print than it scores here.
+
+Not built into the plug-in. `tests/fea/bench_tray.py` (open box) and the `fil_`, `gus`, `shell` rows
+of `bench_league.py` (filled box).
+
+### Force face instead of the arrow (0.5.0)
+
+Matthew (2026-12-22): the rotate-the-arrow marker was hard to aim. The force is now picked like the
+push area in his Cura Stress View: click the face where the force pushes; a red swirl (same colours
+and swirl formula as Stress View) lies on it, never sliced. The push direction is into the face; its
+X/Y part sets the triangle angle. A top or bottom face pushes straight down or up and gives no X/Y
+direction, so the triangles keep their usual layout and the message says so. The arrow mesh stays in
+`core` for other uses.
+
+### Staggered thick infill (bench committed in 0.5.0)
+
+`tests/bench_stagger.py` post-processes Cura G-code so that wide (0.8 mm) infill sits between two
+wall layers (half-layer Z offset), with an optional fade to no offset at the top and bottom. Results
+and the patent discussion (ADDMAN's brick-layer family) are in the Atlas's Burden paper; in short,
+staggered wide infill raised the weakest layer plane by about 60 % in the proxy, and a 4-layer fade
+kept that gain. Not built into the plug-in (patent caveats, not legal advice).
+
 ## Things that did not work or are open
 
 - Cura's own slice from inside the app could not be exercised in the sandbox (engine killed by

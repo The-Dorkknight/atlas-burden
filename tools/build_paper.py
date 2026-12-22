@@ -35,6 +35,10 @@ h2 { page-break-before: always; font-size: 17pt; color: #fff; background: linear
 h3 { font-size: 12.5pt; color: #1f6b2a; border-bottom: 2px solid #cfe8cf; padding-bottom: 2pt; margin-top: 16pt;
      page-break-after: avoid; }
 a { color: #1f6b2a; }
+body > blockquote:first-of-type { background: #c62828 !important; color: #fff; border-left-color: #7f1010 !important; font-size: 11.5pt; }
+h2[id^='appendix-c'], h2[id^='2-wrong'] { background: #c62828; }
+h2[id^='appendix-c'] ~ table th { background: #c62828; }
+p:has(+ table) { page-break-after: avoid; }
 blockquote { background: #fff6dc; border-left: 5pt solid #f2a600; margin: 8pt 0; padding: 6pt 10pt; border-radius: 6pt; }
 table { border-collapse: collapse; width: 100%; font-size: 8.6pt; margin: 6pt 0 10pt; page-break-inside: avoid; }
 th { background: #2e8b3a; color: #fff; text-align: left; padding: 4pt 5pt; }

@@ -13,6 +13,7 @@
   "weight_g": 24.84,
   "squash": 11.657150639130474,
   "side": 9.877456789391736,
+  "weakest_core_mm2": 193.1,
   "bond_per_g": 1161.3,
   "skin_span_mm": 0.2,
   "rel_weight_g": 1.0,
@@ -20,8 +21,10 @@
   "rel_squash": 1.0,
   "rel_side": 1.0,
   "rel_bond_per_g": 1.0,
+  "rel_weakest_core_mm2": 1.0,
   "per_g_squash": 1.0,
-  "per_g_side": 1.0
+  "per_g_side": 1.0,
+  "per_g_weakest_core_mm2": 1.0
  },
  "gyroid_15pc": {
   "layers": 200,
@@ -277,7 +280,8 @@
   "time_min": 185.1,
   "weight_g": 26.42,
   "squash": 12.481304044022124,
-  "side": 10.173466349564338,
+  "side": 10.173469701056373,
+  "weakest_core_mm2": 193.1,
   "bond_per_g": 1362.4,
   "skin_span_mm": 0.2,
   "rel_weight_g": 1.064,
@@ -285,8 +289,10 @@
   "rel_squash": 1.071,
   "rel_side": 1.03,
   "rel_bond_per_g": 1.173,
+  "rel_weakest_core_mm2": 1.0,
   "per_g_squash": 1.007,
-  "per_g_side": 0.968
+  "per_g_side": 0.968,
+  "per_g_weakest_core_mm2": 0.94
  },
  "sphere_void_tower": {
   "ceiling_mm": 6.2,
@@ -311,7 +317,10 @@
   "rel_side": 1.03,
   "rel_bond_per_g": 1.229,
   "per_g_squash": 1.007,
-  "per_g_side": 0.942
+  "per_g_side": 0.942,
+  "weakest_core_mm2": 193.1,
+  "rel_weakest_core_mm2": 1.0,
+  "per_g_weakest_core_mm2": 0.915
  },
  "teardrop_void": {
   "ceiling_mm": 4.8,
@@ -326,8 +335,9 @@
   "support_layers": 0,
   "time_min": 185.7,
   "weight_g": 26.5,
-  "squash": 12.53384395931241,
-  "side": 10.174070522254437,
+  "squash": 12.533842788846838,
+  "side": 10.174074362363026,
+  "weakest_core_mm2": 193.1,
   "bond_per_g": 1373.7,
   "skin_span_mm": 0.2,
   "rel_weight_g": 1.067,
@@ -335,7 +345,93 @@
   "rel_squash": 1.075,
   "rel_side": 1.03,
   "rel_bond_per_g": 1.183,
+  "rel_weakest_core_mm2": 1.0,
   "per_g_squash": 1.007,
-  "per_g_side": 0.965
+  "per_g_side": 0.965,
+  "per_g_weakest_core_mm2": 0.937
+ },
+ "sphere_void_tower_anchored": {
+  "ceiling_mm": 6.2,
+  "layers": 200,
+  "total_E_mm": 9342.6,
+  "by_type_E_mm": {
+   "FILL": 2863.2,
+   "SKIN": 974.9,
+   "WALL-INNER": 4097.3,
+   "WALL-OUTER": 1407.1
+  },
+  "support_layers": 0,
+  "time_min": 197.9,
+  "weight_g": 27.86,
+  "squash": 13.249267339243055,
+  "side": 10.183403970999999,
+  "weakest_core_mm2": 217.4,
+  "bond_per_g": 1485.1,
+  "skin_span_mm": 0.2,
+  "rel_weight_g": 1.122,
+  "rel_time_min": 1.238,
+  "rel_squash": 1.137,
+  "rel_side": 1.031,
+  "rel_bond_per_g": 1.279,
+  "rel_weakest_core_mm2": 1.126,
+  "per_g_squash": 1.013,
+  "per_g_side": 0.919,
+  "per_g_weakest_core_mm2": 1.004
+ },
+ "sphere_void_tethered": {
+  "ceiling_mm": 6.2,
+  "layers": 200,
+  "total_E_mm": 9421.0,
+  "by_type_E_mm": {
+   "FILL": 2941.6,
+   "SKIN": 974.9,
+   "WALL-INNER": 4097.3,
+   "WALL-OUTER": 1407.1
+  },
+  "support_layers": 0,
+  "time_min": 200.9,
+  "weight_g": 28.1,
+  "squash": 13.358084126501666,
+  "side": 10.228030230744563,
+  "weakest_core_mm2": 217.4,
+  "bond_per_g": 1500.6,
+  "skin_span_mm": 0.2,
+  "rel_weight_g": 1.131,
+  "rel_time_min": 1.256,
+  "rel_squash": 1.146,
+  "rel_side": 1.035,
+  "rel_bond_per_g": 1.292,
+  "rel_weakest_core_mm2": 1.126,
+  "per_g_squash": 1.013,
+  "per_g_side": 0.915,
+  "per_g_weakest_core_mm2": 0.996
+ },
+ "teardrop_void_anchored": {
+  "ceiling_mm": 4.8,
+  "layers": 200,
+  "total_E_mm": 9376.5,
+  "by_type_E_mm": {
+   "FILL": 2827.2,
+   "SKIN": 959.2,
+   "WALL-INNER": 4161.1,
+   "WALL-OUTER": 1429.0
+  },
+  "support_layers": 0,
+  "time_min": 199.1,
+  "weight_g": 27.97,
+  "squash": 13.310968306525986,
+  "side": 10.184024634370438,
+  "weakest_core_mm2": 217.8,
+  "bond_per_g": 1494.6,
+  "skin_span_mm": 0.2,
+  "rel_weight_g": 1.126,
+  "rel_time_min": 1.245,
+  "rel_squash": 1.142,
+  "rel_side": 1.031,
+  "rel_bond_per_g": 1.287,
+  "rel_weakest_core_mm2": 1.128,
+  "per_g_squash": 1.014,
+  "per_g_side": 0.916,
+  "per_g_weakest_core_mm2": 1.002
  }
 }

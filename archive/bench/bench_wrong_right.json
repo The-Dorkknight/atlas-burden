@@ -1,0 +1,303 @@
+{
+ "cubic15": {
+  "title": "CONTROL: cubic 15 %",
+  "old": 100.0,
+  "new_top": 100.0,
+  "new_side": 100.0,
+  "new_rack": 100.0
+ },
+ "cubic20": {
+  "title": "Cubic 20 %",
+  "old": 100.0,
+  "new_top": 100.0,
+  "new_side": 100.0,
+  "new_rack": 100.0
+ },
+ "cubic10": {
+  "title": "Cubic 10 %",
+  "old": 100.0,
+  "new_top": 100.0,
+  "new_side": 100.0,
+  "new_rack": 100.0
+ },
+ "cubic25": {
+  "title": "Cubic 25 %",
+  "old": 100.0,
+  "new_top": 100.0,
+  "new_side": 100.0,
+  "new_rack": 100.0
+ },
+ "cubic30": {
+  "title": "Cubic 30 %",
+  "old": 100.0,
+  "new_top": 100.0,
+  "new_side": 100.0,
+  "new_rack": 100.0
+ },
+ "walls3": {
+  "title": "3 outer walls",
+  "old": 100.0,
+  "new_top": 112.9,
+  "new_side": 102.4,
+  "new_rack": 99.8
+ },
+ "walls4": {
+  "title": "4 outer walls",
+  "old": 100.0,
+  "new_top": 121.8,
+  "new_side": 104.9,
+  "new_rack": 100.3
+ },
+ "walls3_10": {
+  "title": "3 outer walls, 10 % infill",
+  "old": 100.0,
+  "new_top": 117.4,
+  "new_side": 103.3,
+  "new_rack": 99.4
+ },
+ "walls4_10": {
+  "title": "4 outer walls, 10 % infill",
+  "old": 100.0,
+  "new_top": 128.3,
+  "new_side": 106.1,
+  "new_rack": 99.2
+ },
+ "float3": {
+  "title": "3 mm tubes, floating (0.4.0)",
+  "old": 99.2,
+  "new_top": 103.0,
+  "new_side": 90.4,
+  "new_rack": 83.5
+ },
+ "anch3": {
+  "title": "3 mm tubes, 2 walls, feet (0.5.1)",
+  "old": 95.6,
+  "new_top": 109.8,
+  "new_side": 86.4,
+  "new_rack": 76.5
+ },
+ "rod2": {
+  "title": "0.2 mm void, 2 walls, feet",
+  "old": 98.0,
+  "new_top": 100.2,
+  "new_side": 92.7,
+  "new_rack": 89.3
+ },
+ "rod3": {
+  "title": "0.2 mm void, 3 walls, feet",
+  "old": 97.7,
+  "new_top": 106.8,
+  "new_side": 87.4,
+  "new_rack": 82.5
+ },
+ "rod4": {
+  "title": "0.2 mm void, 4 walls, feet",
+  "old": 97.4,
+  "new_top": 113.5,
+  "new_side": 82.4,
+  "new_rack": 74.6
+ },
+ "rod6": {
+  "title": "0.2 mm void, 6 walls, feet",
+  "old": 97.7,
+  "new_top": 127.9,
+  "new_side": 73.5,
+  "new_rack": 60.2
+ },
+ "rod4_nofeet": {
+  "title": "0.2 mm void, 4 walls, no feet",
+  "old": 99.9,
+  "new_top": 121.6,
+  "new_side": 86.1,
+  "new_rack": 78.7
+ },
+ "rod4_long": {
+  "title": "0.2 mm void, 4 walls, long 8 mm taper",
+  "old": 94.4,
+  "new_top": 92.8,
+  "new_side": 75.8,
+  "new_rack": 65.3
+ },
+ "rod4_10": {
+  "title": "0.2 mm void, 4 walls, feet, 10 % infill",
+  "old": 96.6,
+  "new_top": 119.1,
+  "new_side": 79.3,
+  "new_rack": 67.8
+ },
+ "grid": {
+  "title": "Grid (upright walls)",
+  "old": 100.0,
+  "new_top": 163.0,
+  "new_side": 70.9,
+  "new_rack": 91.9
+ },
+ "triangles": {
+  "title": "Triangles (upright walls)",
+  "old": 100.0,
+  "new_top": 162.2,
+  "new_side": 96.2,
+  "new_rack": 86.7
+ },
+ "trihex": {
+  "title": "Tri-hexagon (upright walls)",
+  "old": 100.0,
+  "new_top": 164.0,
+  "new_side": 95.8,
+  "new_rack": 85.6
+ },
+ "gyroid": {
+  "title": "Gyroid",
+  "old": 99.9,
+  "new_top": 107.0,
+  "new_side": 97.6,
+  "new_rack": 83.0
+ },
+ "octet": {
+  "title": "Octet",
+  "old": 100.0,
+  "new_top": 98.5,
+  "new_side": 95.3,
+  "new_rack": 105.9
+ },
+ "quarter": {
+  "title": "Quarter cubic",
+  "old": 100.0,
+  "new_top": 100.8,
+  "new_side": 99.0,
+  "new_rack": 108.3
+ },
+ "cubic_x2": {
+  "title": "Cubic, doubled lines",
+  "old": 99.9,
+  "new_top": 95.3,
+  "new_side": 101.6,
+  "new_rack": 98.5
+ },
+ "tri_x2": {
+  "title": "Triangles, doubled lines",
+  "old": 100.0,
+  "new_top": 167.7,
+  "new_side": 85.6,
+  "new_rack": 87.6
+ },
+ "ribs2": {
+  "title": "Upright ribs 2 x 2, 10 % infill",
+  "old": 99.8,
+  "new_top": 124.7,
+  "new_side": 108.1,
+  "new_rack": 89.2
+ },
+ "ribs3": {
+  "title": "Upright ribs 3 x 3, 10 % infill",
+  "old": 99.7,
+  "new_top": 129.7,
+  "new_side": 111.9,
+  "new_rack": 86.7
+ },
+ "hex8": {
+  "title": "Honeycomb 8 mm side, 10 % infill",
+  "old": 99.8,
+  "new_top": 132.2,
+  "new_side": 82.6,
+  "new_rack": 86.8
+ },
+ "hex6_5": {
+  "title": "Honeycomb 6 mm side, 5 % infill",
+  "old": 99.7,
+  "new_top": 144.5,
+  "new_side": 77.9,
+  "new_rack": 85.8
+ },
+ "column": {
+  "title": "20 mm ring column, 4 walls",
+  "old": 99.8,
+  "new_top": 116.1,
+  "new_side": 88.7,
+  "new_rack": 97.3
+ },
+ "tiers": {
+  "title": "3 tiers (two 0.8 mm slabs)",
+  "old": 87.0,
+  "new_top": 92.0,
+  "new_side": 121.4,
+  "new_rack": 86.6
+ },
+ "tgyroid": {
+  "title": "Thick gyroid, 20 mm cells",
+  "old": 99.6,
+  "new_top": 95.7,
+  "new_side": 90.4,
+  "new_rack": 76.5
+ },
+ "sphere": {
+  "title": "Hollow sphere, tethered",
+  "old": 99.1,
+  "new_top": 103.9,
+  "new_side": 93.3,
+  "new_rack": 87.6
+ },
+ "rebar": {
+  "title": "Rebar bars, wall to wall",
+  "old": 93.1,
+  "new_top": 89.5,
+  "new_side": 110.3,
+  "new_rack": 86.7
+ },
+ "cubic40": {
+  "title": "Cubic 40 %",
+  "old": 100.0,
+  "new_top": 100.0,
+  "new_side": 100.0,
+  "new_rack": 100.0
+ },
+ "tri20": {
+  "title": "Triangles 20 %",
+  "old": 100.0,
+  "new_top": 167.8,
+  "new_side": 97.6,
+  "new_rack": 85.6
+ },
+ "tri10_w3": {
+  "title": "Triangles 10 % + 3 outer walls",
+  "old": 100.0,
+  "new_top": 163.9,
+  "new_side": 103.7,
+  "new_rack": 87.4
+ },
+ "tri10_w4": {
+  "title": "Triangles 10 % + 4 outer walls",
+  "old": 100.0,
+  "new_top": 168.4,
+  "new_side": 107.0,
+  "new_rack": 88.6
+ },
+ "tri15_w3": {
+  "title": "Triangles 15 % + 3 outer walls",
+  "old": 100.0,
+  "new_top": 168.3,
+  "new_side": 100.7,
+  "new_rack": 89.7
+ },
+ "tri15_w4": {
+  "title": "Triangles 15 % + 4 outer walls",
+  "old": 99.9,
+  "new_top": 170.3,
+  "new_side": 104.5,
+  "new_rack": 89.2
+ },
+ "tri10_w4_t": {
+  "title": "Triangles 10 % + 4 walls + 1 slab",
+  "old": 93.8,
+  "new_top": 158.6,
+  "new_side": 116.0,
+  "new_rack": 80.7
+ },
+ "tri10_rod4": {
+  "title": "Triangles 10 % + 0.2 void rods, 4 walls",
+  "old": 99.9,
+  "new_top": 168.3,
+  "new_side": 79.3,
+  "new_rack": 60.5
+ }
+}

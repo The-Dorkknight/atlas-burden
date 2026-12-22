@@ -247,26 +247,39 @@ def main():
     over = {"support_enable": True, "support_type": "everywhere", "support_angle": 50,
             "infill_sparse_density": 10, "wall_line_count": 2, "top_layers": 4, "bottom_layers": 4,
             "adhesion_type": "none", "layer_height": 0.2}
+    # 0.5.0: every tube variant anchored skin to skin with feet; "float_" rows keep the 0.4.0 floating tubes
     variants = [("plain", None, 45.0, {}), ("void", "void", 45.0, {}), ("void_cone60", "void", 60.0, {}),
-                ("void_support30", "void", 45.0, {"support_angle": 30}), ("infillmesh", "infill", 45.0, {})]
+                ("void_support30", "void", 45.0, {"support_angle": 30}), ("infillmesh", "infill", 45.0, {}),
+                ("float_void", "void", 45.0, {}), ("float_infillmesh", "infill", 45.0, {})]
     for name, mode, ang, extra in variants:
         mesh_args = ["-l", os.path.join(a.out, "part.stl")]
         info = {}
         if mode:
-            plan = core.find_tubes(v, f, core.Params(cone_angle=ang))
+            prm = core.Params(cone_angle=ang, anchor=not name.startswith("float_"))
+            plan = core.find_tubes(v, f, prm)
             tv, tf = core.tubes_mesh(plan.tubes, 16)
             stlio.write_stl(os.path.join(a.out, name + "_tubes.stl"), tv, tf)
             mesh_args += ["-l", os.path.join(a.out, name + "_tubes.stl")]
             for k, val in core.MODE_SETTINGS[mode].items():
                 mesh_args += ["-s", "%s=%s" % (k, fmt(val))]
+            if prm.anchor and prm.flare > 0:          # 0.5.0: stalagmite / stalactite feet, as the plug-in adds
+                fv, ff = core.anchors_mesh(plan.tubes, prm)
+                stlio.write_stl(os.path.join(a.out, name + "_feet.stl"), fv, ff)
+                mesh_args += ["-l", os.path.join(a.out, name + "_feet.stl")]
+                for k, val in core.ANCHOR_SETTINGS.items():
+                    mesh_args += ["-s", "%s=%s" % (k, fmt(val))]
             info = plan.summary()
+            info["anchored"] = prm.anchor
         gcode = os.path.join(a.out, name + ".gcode")
         rc, tail = slice_it(a.cura, a.settings, gcode, mesh_args, dict(over, **extra))
         info["engine_rc"] = rc
         if rc == 0 and os.path.exists(gcode):
             info.update(analyse(gcode))
+            info["time_min"] = round((gcode_time(gcode) or 0) / 60.0, 1)
             if mode == "void":
                 info["layer_check"] = void_check(gcode, plan.tubes, 15.0)
+                # just above the bottom skin and just under the top skin: inside the feet, the tube must stay open
+                info["foot_checks"] = [void_check(gcode, plan.tubes, z) for z in (2.0, 28.0)]
         else:
             info["engine_tail"] = tail
         res[name] = info

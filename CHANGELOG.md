@@ -1,5 +1,67 @@
 # Changelog
 
+## 0.1.7-wip (2026-12-22)
+
+- **New section 6.11, filleted inside corners (Matthew's idea):** 12 open boxes and 11 filled boxes
+  solved. Upright 5 mm fillets in an open box: +6 % weight, +48 % strength when filled, 27 % better
+  than thicker walls of the same weight. In a closed, infilled box a third outer wall does better.
+  Extra material at 3-way corners hardly pays.
+- Two new loads for that section: twist, and a press on one top corner. Figure 11, one more
+  technique in the defensive publication list, one more print to try. Raw data
+  `archive/bench/bench_tray.json`, `bench_league.json`.
+- Charts no longer carry a time stamp or random ids. The git history now uses one shared set of
+  pictures for all builds not yet published, and only the newest build carries the PDFs.
+
+## 0.1.6-wip (2026-12-22)
+
+- **The correction now comes first:** a red notice and a wrong-versus-right table open the paper,
+  the web page and the promo pages.
+- **The old strength scores are out of the main text.** They move to Appendix C at the very end, and
+  every old chart carries a red "WRONG" stamp. The old Figure 1 (time against stiffness per gram) is
+  one of them; 0.1.5 still showed it near the front.
+- **New section 2, wrong versus right:** the same 43 slices scored both ways. The old score gives 87
+  to 100 for all of them, the stress calculation 90 to 170.
+- **Withdrawn, not yet re-calculated:** strength of the skeleton plates, empty shells, recessed
+  rebar, 30 mm gyroid cells and thicker infill layers.
+- The ideas are rewritten around the stress calculation and renumbered (section 4.x is now 6.x).
+  Four techniques added to the defensive publication list.
+
+## 0.1.5-wip (2026-12-22)
+
+- **Correction:** the stiffness and weakest-layer scores per gram only counted plastic per layer and
+  favoured infill. Verdicts for the tubes changed; the old scores are marked.
+- **New section 4.15, the league table:** 43 insides in one box against one control (15 % cubic, 20
+  % always listed), scored by a finite-element stress solve of the real G-code under four loads.
+  Includes the 0.2 mm void with 2 to 6 walls, long tapers, honeycomb, upright ribs, and triangle
+  mixes. Figures 12 and 13.
+- Print list, limits and sources updated. Raw data `archive/bench/bench_league.json`, solver in
+  `archive/bench-scripts/fea/`.
+
+## 0.1.4-wip (2026-12-22)
+
+- Every remaining study with geometry left dangling in the infill re-run tethered (Cura Staligtights
+  0.5.1): the first tube study's 60° cone, support-30° and infill-mesh rows (anchored with feet),
+  the hollow sphere with its tower to the skins plus four arms to the walls, and the teardrop with a
+  tower to the skins. Tethering removes the per-gram loss everywhere; nothing beats more infill.
+  Other studies checked and not affected. Raw data `archive/bench/bench_tubes_rerun.json`,
+  `archive/bench/bench_infills.json`.
+
+## 0.1.3-wip (2026-12-22)
+
+- **Section 4.1 re-run:** Matthew saw in Cura that the first tubes stopped 2.5 mm short of the skins
+  and floated in the infill. Re-run with Cura Staligtights 0.5.0: floating tubes add nothing to the
+  weakest core layer (78 % per gram); anchored skin to skin +61 %, with stalagmite / stalactite feet
+  +84 %; plain 20 % infill at the same weight still does more (143 % per gram) and prints faster.
+  New figures 4b (section sketch) and 4c (bench).
+- **Section 4.11 re-run:** the sphere's tower also floated; carried to the skins it breaks even per
+  gram. Other studies checked: none had a floating part.
+- **Section 4.13:** the force arrow is replaced by clicking the face the force pushes on (red swirl,
+  as in Cura Stress View).
+- New measure in both re-runs: weakest core layer (smallest plastic area of any layer inside the
+  walls, between the skins). Raw data `archive/bench/bench_anchor_*.json`, scripts in
+  `archive/bench-scripts/`.
+- Summary, ranking table and print list updated.
+
 ## 0.1.2-wip (2026-12-17)
 
 - Faded stagger added to section 4.14 as a possible design-around of US 11,813,789's wording: the

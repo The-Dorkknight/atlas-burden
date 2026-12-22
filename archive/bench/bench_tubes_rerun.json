@@ -1,0 +1,296 @@
+{
+ "plain": {
+  "engine_rc": 0,
+  "layers": 150,
+  "total_E_mm": 4373.6,
+  "by_type_E_mm": {
+   "FILL": 1824.0,
+   "SKIN": 985.0,
+   "WALL-INNER": 774.3,
+   "WALL-OUTER": 790.3
+  },
+  "support_layers": 0,
+  "time_min": 88.3,
+  "weight_g": 13.04,
+  "squash": 9.632323357588223,
+  "weakest_core_mm2": 146.1,
+  "columns_mm2": 0.0,
+  "rel_weight_g": 1.0,
+  "rel_time_min": 1.0,
+  "rel_squash": 1.0,
+  "rel_weakest_core_mm2": 1.0,
+  "per_gram_weakest": 1.0
+ },
+ "void": {
+  "tubes": 16,
+  "void_volume_mm3": 2940.5,
+  "total_length_mm": 448.0,
+  "cell_mm": 1.0,
+  "grid": [
+   43,
+   43,
+   33
+  ],
+  "open_columns": 0,
+  "seconds": 0.01,
+  "anchored": true,
+  "engine_rc": 0,
+  "layers": 150,
+  "total_E_mm": 6423.1,
+  "by_type_E_mm": {
+   "FILL": 2170.0,
+   "SKIN": 1067.5,
+   "WALL-INNER": 1677.7,
+   "WALL-OUTER": 1507.9
+  },
+  "support_layers": 0,
+  "time_min": 171.6,
+  "layer_check": {
+   "layer_z": 15.0,
+   "extrusions_inside_tubes": 0,
+   "extrusions_in_wall_rings": 582
+  },
+  "foot_checks": [
+   {
+    "layer_z": 2.0,
+    "extrusions_inside_tubes": 0,
+    "extrusions_in_wall_rings": 0
+   },
+   {
+    "layer_z": 28.0,
+    "extrusions_inside_tubes": 0,
+    "extrusions_in_wall_rings": 0
+   }
+  ],
+  "weight_g": 19.16,
+  "squash": 14.772174044734184,
+  "weakest_core_mm2": 269.0,
+  "columns_mm2": 149.8,
+  "rel_weight_g": 1.469,
+  "rel_time_min": 1.943,
+  "rel_squash": 1.534,
+  "rel_weakest_core_mm2": 1.841,
+  "per_gram_weakest": 1.253
+ },
+ "void_cone60": {
+  "tubes": 16,
+  "void_volume_mm3": 3036.1,
+  "total_length_mm": 448.0,
+  "cell_mm": 1.0,
+  "grid": [
+   43,
+   43,
+   33
+  ],
+  "open_columns": 0,
+  "seconds": 0.01,
+  "anchored": true,
+  "engine_rc": 0,
+  "layers": 150,
+  "total_E_mm": 6391.9,
+  "by_type_E_mm": {
+   "FILL": 2085.4,
+   "SKIN": 1090.2,
+   "WALL-INNER": 1693.1,
+   "WALL-OUTER": 1523.2
+  },
+  "support_layers": 0,
+  "time_min": 169.8,
+  "layer_check": {
+   "layer_z": 15.0,
+   "extrusions_inside_tubes": 0,
+   "extrusions_in_wall_rings": 582
+  },
+  "foot_checks": [
+   {
+    "layer_z": 2.0,
+    "extrusions_inside_tubes": 0,
+    "extrusions_in_wall_rings": 0
+   },
+   {
+    "layer_z": 28.0,
+    "extrusions_inside_tubes": 0,
+    "extrusions_in_wall_rings": 0
+   }
+  ],
+  "weight_g": 19.06,
+  "squash": 14.738822156881177,
+  "weakest_core_mm2": 269.0,
+  "columns_mm2": 151.7,
+  "rel_weight_g": 1.462,
+  "rel_time_min": 1.923,
+  "rel_squash": 1.53,
+  "rel_weakest_core_mm2": 1.841,
+  "per_gram_weakest": 1.259
+ },
+ "void_support30": {
+  "tubes": 16,
+  "void_volume_mm3": 2940.5,
+  "total_length_mm": 448.0,
+  "cell_mm": 1.0,
+  "grid": [
+   43,
+   43,
+   33
+  ],
+  "open_columns": 0,
+  "seconds": 0.01,
+  "anchored": true,
+  "engine_rc": 0,
+  "layers": 150,
+  "total_E_mm": 6423.0,
+  "by_type_E_mm": {
+   "FILL": 2170.0,
+   "SKIN": 1067.3,
+   "WALL-INNER": 1677.7,
+   "WALL-OUTER": 1507.9
+  },
+  "support_layers": 0,
+  "time_min": 171.6,
+  "layer_check": {
+   "layer_z": 15.0,
+   "extrusions_inside_tubes": 0,
+   "extrusions_in_wall_rings": 582
+  },
+  "foot_checks": [
+   {
+    "layer_z": 2.0,
+    "extrusions_inside_tubes": 0,
+    "extrusions_in_wall_rings": 0
+   },
+   {
+    "layer_z": 28.0,
+    "extrusions_inside_tubes": 0,
+    "extrusions_in_wall_rings": 0
+   }
+  ],
+  "weight_g": 19.16,
+  "squash": 14.772069991432891,
+  "weakest_core_mm2": 269.0,
+  "columns_mm2": 150.4,
+  "rel_weight_g": 1.469,
+  "rel_time_min": 1.943,
+  "rel_squash": 1.534,
+  "rel_weakest_core_mm2": 1.841,
+  "per_gram_weakest": 1.253
+ },
+ "infillmesh": {
+  "tubes": 16,
+  "void_volume_mm3": 2940.5,
+  "total_length_mm": 448.0,
+  "cell_mm": 1.0,
+  "grid": [
+   43,
+   43,
+   33
+  ],
+  "open_columns": 0,
+  "seconds": 0.01,
+  "anchored": true,
+  "engine_rc": 0,
+  "layers": 150,
+  "total_E_mm": 6106.8,
+  "by_type_E_mm": {
+   "FILL": 2406.7,
+   "SKIN": 985.0,
+   "WALL-INNER": 1358.7,
+   "WALL-OUTER": 1356.3
+  },
+  "support_layers": 0,
+  "time_min": 142.9,
+  "weight_g": 18.21,
+  "squash": 13.856921712538858,
+  "weakest_core_mm2": 242.7,
+  "columns_mm2": 25.0,
+  "rel_weight_g": 1.396,
+  "rel_time_min": 1.618,
+  "rel_squash": 1.439,
+  "rel_weakest_core_mm2": 1.661,
+  "per_gram_weakest": 1.19
+ },
+ "float_void": {
+  "tubes": 16,
+  "void_volume_mm3": 2488.1,
+  "total_length_mm": 384.0,
+  "cell_mm": 1.0,
+  "grid": [
+   43,
+   43,
+   33
+  ],
+  "open_columns": 0,
+  "seconds": 0.01,
+  "anchored": false,
+  "engine_rc": 0,
+  "layers": 150,
+  "total_E_mm": 5647.1,
+  "by_type_E_mm": {
+   "FILL": 1614.2,
+   "SKIN": 1090.3,
+   "WALL-INNER": 1542.7,
+   "WALL-OUTER": 1399.8
+  },
+  "support_layers": 0,
+  "time_min": 151.7,
+  "layer_check": {
+   "layer_z": 15.0,
+   "extrusions_inside_tubes": 0,
+   "extrusions_in_wall_rings": 582
+  },
+  "foot_checks": [
+   {
+    "layer_z": 2.0,
+    "extrusions_inside_tubes": 0,
+    "extrusions_in_wall_rings": 0
+   },
+   {
+    "layer_z": 28.0,
+    "extrusions_inside_tubes": 0,
+    "extrusions_in_wall_rings": 0
+   }
+  ],
+  "weight_g": 16.84,
+  "squash": 13.19692361544013,
+  "weakest_core_mm2": 146.6,
+  "columns_mm2": 0.0,
+  "rel_weight_g": 1.291,
+  "rel_time_min": 1.718,
+  "rel_squash": 1.37,
+  "rel_weakest_core_mm2": 1.003,
+  "per_gram_weakest": 0.777
+ },
+ "float_infillmesh": {
+  "tubes": 16,
+  "void_volume_mm3": 2488.1,
+  "total_length_mm": 384.0,
+  "cell_mm": 1.0,
+  "grid": [
+   43,
+   43,
+   33
+  ],
+  "open_columns": 0,
+  "seconds": 0.01,
+  "anchored": false,
+  "engine_rc": 0,
+  "layers": 150,
+  "total_E_mm": 5262.8,
+  "by_type_E_mm": {
+   "FILL": 1739.6,
+   "SKIN": 985.0,
+   "WALL-INNER": 1268.0,
+   "WALL-OUTER": 1270.2
+  },
+  "support_layers": 0,
+  "time_min": 123.7,
+  "weight_g": 15.7,
+  "squash": 12.081862802373493,
+  "weakest_core_mm2": 146.6,
+  "columns_mm2": 0.0,
+  "rel_weight_g": 1.204,
+  "rel_time_min": 1.401,
+  "rel_squash": 1.254,
+  "rel_weakest_core_mm2": 1.003,
+  "per_gram_weakest": 0.833
+ }
+}

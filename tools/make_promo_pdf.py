@@ -10,20 +10,20 @@ import tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IMG = os.path.join(ROOT, "docs", "images")
 PAGES = [  # (caption <= 7 words, ~20 word text, image)
-    ("Atlas's Burden", "Who holds up the world inside your 3D print? Twelve infill ideas, benched in the real slicer.",
+    ("Atlas's Burden", "Who holds up the world inside your 3D print? 43 insides, one box, one control.",
      "atlas-cover.jpg"),
-    ("Hidden tubes smuggle in walls", "Small hollow tubes inside a part make the slicer print extra walls round each one.",
+    ("We got strength wrong first", "The old score only counted plastic, so every shape looked the same. Grey was wrong. Blue is the stress calculation.",
+     "fig-wrong-right.svg"),
+    ("43 insides, one box", "Every inside goes in the same box and is compared with one control: 15 % cubic infill.",
+     "league-slices.jpg"),
+    ("Triangles beat cubic from the top", "Same weight, same print time, 61 % more load. Add a third outer wall for the other directions.",
+     "fig-league-top.svg"),
+    ("From the side, the order flips", "Tubes and upright walls lose their lead. Outer walls and flat slabs do the work.",
+     "fig-league-side.svg"),
+    ("Hidden tubes smuggle in walls", "They help a load along their own length. More walls round a smaller hole help more.",
      "layer-15-walls.jpg"),
-    ("Same settings, only the idea changes", "Each idea is a mesh with per-object settings, sliced in CuraEngine and scored from its own G-code.",
-     "fig-method.svg"),
-    ("Most clever shapes cost more", "Tubes, pillars, spheres and rebar add walls, and walls print slower. Per gram, plain infill keeps up.",
-     "fig-map.svg"),
     ("Thick strands sit better", "Doubled lines and big thick gyroid cells rest up to 29 % better on the layer below, per gram.",
      "fig-bond.svg"),
-    ("The win is a setting", "Infill printed every second layer at double height: 15 % faster at the same weight.",
-     "fig-infills.svg"),
-    ("Triangles need a direction", "Skeleton triangles are about 70 % as stiff, unless you tell them where the force goes.",
-     "skeleton-layers.jpg"),
     ("Nothing printed yet: help test it", "Free to read and build on, credited. Paper, data and scripts at the link.",
      "atlas-cover.jpg"),
 ]
@@ -53,7 +53,7 @@ def build(shape):
     s = SHAPES[shape]
     parts = []
     for i, (cap, text, img) in enumerate(PAGES):
-        tag = "<div class='tag'>WORK IN PROGRESS · v0.1.2-wip</div>" if i == 0 else ""
+        tag = "<div class='tag'>WORK IN PROGRESS · v0.1.7-wip</div>" if i == 0 else ""
         if i == len(PAGES) - 1:
             tag = "<div class='tag'>the-dorkknight.github.io/atlas-burden</div>"
         parts.append("<div class='pg'><div class='txt'><h1>%s</h1><p>%s</p>%s</div><div class='pic'><img src='file://%s'></div></div>"

@@ -1,5 +1,119 @@
 # Changelog
 
+## 0.5.3-wip (2026-12-22) - corner fillets benched
+
+- New `tests/fea/bench_tray.py` (open box, fillets against thicker walls), fillet, gusset and
+  empty-shell rows in `bench_league.py`, two new loads (twist, corner press), `fillet_table.py`,
+  `wrong_right.py` (old and new scores on the same slices).
+- **Finding (Matthew's idea):** filleting the upright inside corners of an open box is very good
+  value: 5 mm fillets, +6 % weight, +48 % strength when filled. In a closed, infilled box a third
+  outer wall does better. Extra material at 3-way corners hardly pays.
+- Plug-in code unchanged; version string bumped only.
+- Charts no longer carry a time stamp or random ids, so an unchanged chart is stored once in the git
+  history.
+
+## 0.5.2-wip (2026-12-22) - scores corrected: a real stress solve, one box, one control
+
+- **Correction (Matthew asked for a double check and was right):** the squash, weakest-layer and
+  per-gram scores of 0.5.0 and 0.5.1 only counted plastic per layer and favoured infill. The claim
+  that 20 % infill beats anchored tubes for squashing was wrong: against infill of the same weight,
+  tubes hold 10 % more from the top and 15 % more under a spot load. They hold less from the side
+  (-14 %) and in racking (-24 %).
+- New `tests/fea/`: `voxfe.c` + `fea.py` (stress and buckling solve of real G-code),
+  `bench_league.py` (43 insides in one 40 x 40 x 30 mm box against one control, 15 % cubic, with 20
+  % always listed), `league_table.py`, `league_figs.py`; `tests/test_fea.py` checks the solver
+  against hand calculations.
+- **0.2 mm void with 2 to 6 walls** tested: more walls do help from the top (6 walls: +28 % over
+  same-weight infill). A literal 0.2 mm hole is ignored by Cura 5.13; walls start at 0.6 mm.
+- **Feet and long tapers** tested: no gain per gram once the tube reaches the skins.
+- **Best insides found:** triangles instead of cubic (+61 % from the top, no extra weight), with 3
+  or 4 outer walls for the other directions.
+- Raw data `docs/bench/bench_league.json`. Plug-in code unchanged; version string bumped only.
+
+## 0.5.1-wip (2026-12-22) - every sim with untethered geometry re-run
+
+**Matthew (2026-12-22): re-run all sims where geometry just dangles in the infill, untethered.**
+Every bench was checked. Two still had parts that only touched sparse infill:
+- **The first tube engine run** (`tests/run_engine.py`: 45° and 60° cones, support at 30°, tubes as
+  an infill mesh) used the 0.4.0 floating planner. All re-run anchored skin to skin with feet, as
+  the plug-in now adds them; `float_` rows keep the old tubes for comparison. Nothing is printed
+  inside any tube at mid-height, nor inside the feet 2 mm above the bottom skin or 2 mm under the
+  top skin. Support still never switches on inside the tubes (support angle 30°).
+- **The hollow sphere and teardrop shells** (`tests/bench_infills.py`): their walls touch only
+  infill. New rows: the sphere with its tower carried to both skins **and** four 4 x 3 mm solid arms
+  from its equator to the walls (`sphere_void_tethered`); the teardrop with a 6 mm tower carried to
+  both skins (`teardrop_void_anchored`).
+- Not affected: rebar bars run wall to wall; the pillar, tier column and thick gyroid run into the
+  skins; the skeleton ribs and floors are part of the plate; the stagger only moves infill.
+
+| Box 40 x 40 x 30, 10 % infill | Weight | Time | Weakest core layer | Per gram |
+|---|---|---|---|---|
+| Tubes as voids, floating (0.4.0) | 129 | 172 | 100 | 78 |
+| Tubes as voids, anchored + feet (45° or 60° cones) | 146-147 | 192-194 | 184 | 125-126 |
+| Tubes as infill mesh, floating (0.4.0) | 120 | 140 | 100 | 83 |
+| Tubes as infill mesh, anchored + feet | 140 | 162 | 166 | 119 |
+
+| 40 mm cube, 15 % cubic | Weight | Time | Weakest core layer | Per gram | Squash per g | Side per g |
+|---|---|---|---|---|---|---|
+| Hollow sphere (floating shell) | 106 | 116 | 100 | 94 | 101 | 97 |
+| Sphere, tower to the skins | 112 | 124 | 113 | 100 | 101 | 92 |
+| Sphere, tower to the skins + 4 arms to the walls | 113 | 126 | 113 | 100 | 101 | 92 |
+| Teardrop (floating shell) | 107 | 116 | 100 | 94 | 101 | 97 |
+| Teardrop, tower to the skins | 113 | 125 | 113 | 100 | 101 | 92 |
+
+- **Findings (G-code proxies, not prints):** once tethered, every floating variant stops losing per
+  gram on the weakest layer, but none wins: the tubes reach +19 to +26 % per gram (plain 20 % infill
+  gets +43 %), and the spheres and teardrop just break even. The arms to the walls add 1 % weight
+  and change no proxy; a sideways shove on the shell is what they are for, and these proxies cannot
+  see it.
+- Plug-in code unchanged; version string bumped only. `run_engine.py` now adds the feet, reports
+  time and checks the feet layers.
+
+## 0.5.0-wip (2026-12-22) - anchored tubes with flared feet, force face (red swirl)
+
+**From Matthew's real Cura screenshots (2026-12-22): the 0.4.0 tubes stopped 2.5 mm short of the top
+and bottom and only touched the thin sparse infill, so they carried nothing.**
+- **Anchored tubes (new default):** each tube now runs from the top of the bottom skin to the
+  underside of the top skin. The keep-out only applies sideways. The void's ends sit one skin
+  thickness inside the surface under the whole tube footprint (9 sample columns), so a sloped or
+  curved skin is never cut. Skin and wall thickness are read from the model's own Cura settings.
+- **Stalagmite / stalactite feet:** a solid ring round each tube end, wide where it meets the skin
+  (tube wall + 2 mm) and tapering at 45 degrees into the tube wall. It is added as a second helper
+  mesh, "Staligtights tube feet", an infill mesh at 100 % concentric. Cura clips it to the model, so
+  a foot near a side wall just merges with it.
+- Settings window: *Anchor tubes to the top and bottom skins* (on by default; off = the 0.4.0
+  floating tubes), *Foot flare (mm)* (0 = no feet); keep-out is now "from the sides".
+- Thin parts now get tubes: the 60 x 60 x 12 mm plate gets 36 anchored tubes; the floating planner
+  fit none.
+- **Force face replaces the arrow:** *Pick force face* switches to a new tool; click the face where
+  the main force pushes and a red swirl (the push marker from Cura Stress View) is laid on it, never
+  printed. The push goes into that face; Skeletonise lines its triangles up with it. A flat top or
+  bottom face gives no in-plane direction and the triangles keep their usual layout. Shift+click
+  removes the swirl. The 0.4.0 arrow stays in the code (`core.arrow_mesh`), off the menu, and an old
+  arrow in a scene is still read.
+- `core`: `Params.anchor/skin_mm/wall_mm/flare/flare_angle`, `plan_tubes_anchored`, horizontal
+  `depth_field`, `anchors_mesh`, `ANCHOR_SETTINGS`, `swirl_disc`, `swirl_band`,
+  `force_angle_from_normal`. New `ForceTool.py`, `force_swirl.svg` (no `fill` on the root `<svg>`).
+- New `tests/bench_anchor.py` (box and plate: plain, floating, anchored, anchored + feet, plus
+  weight-matched 20 % and 30 % infill controls); the hollow-sphere tower re-run with its tower
+  carried on to both skins (`bench_infills.py`, `sphere_void_tower_anchored`); both benches gain a
+  *weakest core layer* measure. Also committed: `tests/bench_stagger.py` (staggered thick infill,
+  from the Atlas's Burden work) and the infill-distance width fix in `run_engine.py`.
+- **Findings (proxies from real CuraEngine G-code, not prints):** floating tubes add **nothing** to
+  the weakest layer inside the walls (box 146.6 vs 146.1 mm2), exactly as Matthew said. Anchored
+  tubes add 61 %, and with feet 84 %. Weight for weight, though, plain 20 % infill still beats every
+  tube variant on every proxy and is far faster (box: 18.3 g, 112 min, weakest layer 293 mm2;
+  anchored with feet 19.2 g, 172 min, 269 mm2). The tower in the hollow sphere was floating too;
+  carried to the skins it gives +13 % weakest layer and becomes break-even per gram instead of 9 %
+  worse.
+- **Tested for real** (Cura 5.13.0 AppImage, Xvfb): plug-in loads, anchored tubes add the tube and
+  feet nodes (feet: infill mesh, 100 %, 0 walls), floating mode adds the tube node only, the force
+  tool is registered and made active by the menu item, a face placed through the tool's own code
+  gives a non-sliceable swirl read back as 0 degrees, the old arrow still reads 30 degrees, and
+  Remove all clears tubes, feet, swirl and setting changes. Slicing in Cura itself: see "What was
+  really tested" in the README. **Not tested:** a real mouse click on a face (the tool's placement
+  code was driven directly), any print, Windows, Mac.
+
 ## 0.4.0-wip (2026-12-16) - force direction arrow, fast strong infill, rebar bench
 
 - **Force direction arrow** (Extensions > Staligtights > Add force direction arrow): a flat arrow
